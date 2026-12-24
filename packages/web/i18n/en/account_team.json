@@ -130,6 +130,8 @@
   "dataset_config_field_apiDatasetServer_feishuServer_appId": "Lark App ID",
   "dataset_config_field_apiDatasetServer_feishuServer_appSecret": "Lark App Secret",
   "dataset_config_field_apiDatasetServer_feishuServer_folderToken": "Lark Folder Token",
+  "dataset_config_field_apiDatasetServer_feishuServer_sourceType": "Lark Data Source Type",
+  "dataset_config_field_apiDatasetServer_feishuServer_wikiSpaceId": "Lark Wiki Space ID",
   "dataset_config_field_apiDatasetServer_yuqueServer": "Yuque configuration",
   "dataset_config_field_apiDatasetServer_yuqueServer_userId": "Yuque User ID",
   "dataset_config_field_apiDatasetServer_yuqueServer_token": "Yuque Token",

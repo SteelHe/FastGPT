@@ -119,6 +119,14 @@
   "feishu_dataset": "Lark Dataset",
   "feishu_dataset_config": "Configure Lark Dataset",
   "feishu_dataset_desc": "Build a Dataset from Lark documents by configuring access permissions, without storing a second copy",
+  "feishu_source_type": "Data source",
+  "feishu_source_drive": "Drive folder",
+  "feishu_source_wiki": "Wiki",
+  "feishu_source_type_locked": "The data source type cannot be changed after the dataset is created",
+  "feishu_wiki_space_id": "Wiki Space ID",
+  "feishu_wiki_space_id_tip": "Optional. Enter the numeric wiki space ID (the number after /wiki/space/ in the wiki space URL); the token after /wiki/ in a document URL is not a space ID. Leave it empty to use the only wiki space the app can access; required when the app can access multiple wiki spaces.",
+  "feishu_auto_resolved_space": "Auto-detected",
+  "feishu_supported_types_tip": "Supports Lark documents and spreadsheets. Bitable and slides are not supported yet. Add the app to the wiki space as a member before using Wiki.",
   "dingtalk_dataset": "DingTalk Dataset",
   "dingtalk_dataset_config": "Configure DingTalk Dataset",
   "dingtalk_dataset_desc": "Build a Dataset from DingTalk documents by configuring access permissions, without storing a second copy",
@@ -342,5 +350,6 @@
   "sync_new_children": "Folder sync",
   "sync_new_children_tip": "When enabled, manual and scheduled syncs will automatically pull new files and subfolders under this folder; when disabled, new items in this folder are no longer pulled, while existing files continue to update",
   "sync_children_enabled_next_sync_tip": "Folder sync enabled. New items in this folder will be pulled on the next manual or scheduled sync.",
-  "sync_children_paused_tip": "Folder sync disabled; existing files will continue to update"
+  "sync_children_paused_tip": "Folder sync disabled; existing files will continue to update",
+  "feishu_wiki_space_id_invalid": "The wiki space ID must be numeric; a token in a document URL is not a space ID"
 }

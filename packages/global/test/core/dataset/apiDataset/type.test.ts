@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import {
   APIFileServerSchema,
   ApiDatasetPermissionItemSchema,
-  ApiDatasetServerSchema
+  ApiDatasetServerPatchSchema,
+  ApiDatasetServerSchema,
+  FeishuServerSchema
 } from '@fastgpt/global/core/dataset/apiDataset/type';
 import {
   CreateDatasetBodySchema,
@@ -37,6 +39,44 @@ describe('APIFileServerSchema', () => {
   });
 });
 
+describe('FeishuServerSchema', () => {
+  it('keeps legacy drive config without sourceType', () => {
+    expect(FeishuServerSchema.safeParse({ appId: 'app', folderToken: 'folder' }).success).toBe(
+      true
+    );
+  });
+
+  it('requires folderToken for drive (including omitted sourceType)', () => {
+    expect(FeishuServerSchema.safeParse({ appId: 'app' }).success).toBe(false);
+    expect(FeishuServerSchema.safeParse({ appId: 'app', sourceType: 'drive' }).success).toBe(false);
+    expect(
+      FeishuServerSchema.safeParse({ appId: 'app', sourceType: 'drive', folderToken: 'folder' })
+        .success
+    ).toBe(true);
+  });
+
+  it('allows wiki config with optional wikiSpaceId', () => {
+    expect(FeishuServerSchema.safeParse({ appId: 'app', sourceType: 'wiki' }).success).toBe(true);
+    expect(
+      FeishuServerSchema.safeParse({
+        appId: 'app',
+        sourceType: 'wiki',
+        wikiSpaceId: 'space-1'
+      }).success
+    ).toBe(true);
+  });
+
+  it('rejects unknown sourceType', () => {
+    expect(
+      FeishuServerSchema.safeParse({
+        appId: 'app',
+        sourceType: 'other',
+        folderToken: 'folder'
+      }).success
+    ).toBe(false);
+  });
+});
+
 describe('ApiDatasetServerSchema', () => {
   it('allows configs without an API server', () => {
     expect(ApiDatasetServerSchema.safeParse({}).success).toBe(true);
@@ -52,6 +92,30 @@ describe('ApiDatasetServerSchema', () => {
     expect(ApiDatasetServerSchema.parse({ apiServer: { baseUrl: 'api.example.com' } })).toEqual({
       apiServer: { baseUrl: 'https://api.example.com' }
     });
+  });
+
+  it('enforces feishu conditional required fields on the full dataset server schema', () => {
+    expect(ApiDatasetServerSchema.safeParse({ feishuServer: { appId: 'app' } }).success).toBe(
+      false
+    );
+    expect(
+      ApiDatasetServerSchema.safeParse({ feishuServer: { appId: 'app', sourceType: 'wiki' } })
+        .success
+    ).toBe(true);
+  });
+
+  it('allows partial feishu patch fields before merge validation', () => {
+    expect(
+      ApiDatasetServerSchema.safeParse({
+        feishuServer: { appId: 'app', sourceType: 'drive' }
+      }).success
+    ).toBe(false);
+    // ApiDatasetServerPatchSchema 只校验字段类型，条件必填由合并后的完整配置校验
+    expect(
+      ApiDatasetServerPatchSchema.safeParse({
+        feishuServer: { appId: 'app', sourceType: 'drive' }
+      }).success
+    ).toBe(true);
   });
 });
 

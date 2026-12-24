@@ -161,7 +161,9 @@ export const filterApiDatasetServerPublicData = (apiDatasetServer?: ApiDatasetSe
       ? {
           appId: feishuServer.appId,
           appSecret: '',
-          folderToken: feishuServer.folderToken
+          sourceType: feishuServer.sourceType,
+          folderToken: feishuServer.folderToken,
+          wikiSpaceId: feishuServer.wikiSpaceId
         }
       : undefined,
     dingtalkServer: dingtalkServer

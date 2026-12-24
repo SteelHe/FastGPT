@@ -130,6 +130,8 @@
   "dataset_config_field_apiDatasetServer_feishuServer_appId": "飞书 App ID",
   "dataset_config_field_apiDatasetServer_feishuServer_appSecret": "飞书 App Secret",
   "dataset_config_field_apiDatasetServer_feishuServer_folderToken": "飞书文件夹 Token",
+  "dataset_config_field_apiDatasetServer_feishuServer_sourceType": "飞书数据源类型",
+  "dataset_config_field_apiDatasetServer_feishuServer_wikiSpaceId": "飞书知识空间 ID",
   "dataset_config_field_apiDatasetServer_yuqueServer": "语雀配置",
   "dataset_config_field_apiDatasetServer_yuqueServer_userId": "语雀 User ID",
   "dataset_config_field_apiDatasetServer_yuqueServer_token": "语雀 Token",

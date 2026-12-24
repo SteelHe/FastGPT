@@ -119,6 +119,14 @@
   "feishu_dataset": "Lark 知識庫",
   "feishu_dataset_config": "設定 Lark 知識庫",
   "feishu_dataset_desc": "可透過設定 Lark 文件權限，使用 Lark 文件建構知識庫，文件不會進行二次儲存",
+  "feishu_source_type": "資料來源",
+  "feishu_source_drive": "雲端硬碟資料夾",
+  "feishu_source_wiki": "知識庫",
+  "feishu_source_type_locked": "資料來源類型在知識庫建立後無法修改",
+  "feishu_wiki_space_id": "Wiki Space ID",
+  "feishu_wiki_space_id_tip": "選填。請填寫數字形式的知識空間 ID（在知識庫空間頁面網址 /wiki/space/ 之後）；文件連結 /wiki/ 後面的 token 不是空間 ID。留空時自動使用應用可存取唯一知識空間，應用加入了多個知識空間時必須填寫。",
+  "feishu_auto_resolved_space": "自動識別",
+  "feishu_supported_types_tip": "支援匯入 Lark 文件與電子表格，多維表格、幻燈片暫不支援。使用知識庫前，請先將應用程式加入知識空間成員。",
   "dingtalk_dataset": "DingTalk 知識庫",
   "dingtalk_dataset_config": "設定 DingTalk 知識庫",
   "dingtalk_dataset_desc": "可透過設定 DingTalk 知識庫權限，使用 DingTalk 線上文件建構知識庫，文件不會進行二次儲存",
@@ -338,5 +346,6 @@
   "sync_new_children": "目錄同步",
   "sync_new_children_tip": "開啟後，手動或定時同步時將自動拉取該目錄下的新增檔案與子目錄；關閉後不再拉取該目錄新增內容，已匯入的檔案仍會正常更新",
   "sync_children_enabled_next_sync_tip": "已開啟目錄同步，將在下次手動或定時同步時拉取該目錄的新增內容",
-  "sync_children_paused_tip": "已關閉目錄同步，已匯入的檔案仍會正常更新"
+  "sync_children_paused_tip": "已關閉目錄同步，已匯入的檔案仍會正常更新",
+  "feishu_wiki_space_id_invalid": "知識空間 ID 應為純數字；文件連結裡的 token 不是空間 ID"
 }

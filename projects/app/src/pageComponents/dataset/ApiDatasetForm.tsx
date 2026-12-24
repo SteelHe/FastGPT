@@ -1,7 +1,18 @@
 import React, { useState, useMemo } from 'react';
 import { DatasetTypeEnum } from '@fastgpt/global/core/dataset/constants';
 import type { DatasetTypeRead } from '@fastgpt/global/core/dataset/type';
-import { Flex, Input, Button, ModalBody, ModalFooter, Box, Switch } from '@chakra-ui/react';
+import {
+  Flex,
+  Input,
+  Button,
+  ModalBody,
+  ModalFooter,
+  Box,
+  Switch,
+  HStack,
+  Radio,
+  RadioGroup
+} from '@chakra-ui/react';
 import type { UseFormReturn } from 'react-hook-form';
 import { useTranslation } from 'next-i18next';
 import { getApiDatasetPaths, getApiDatasetCatalog } from '@/web/core/dataset/api/apiDataset';
@@ -47,6 +58,11 @@ const ApiDatasetForm = ({
       | { apiServer?: { baseUrl?: { message?: string } } }
       | undefined
   )?.apiServer?.baseUrl;
+  const wikiSpaceIdError = (
+    formState.errors?.apiDatasetServer as
+      | { feishuServer?: { wikiSpaceId?: { message?: string } } }
+      | undefined
+  )?.feishuServer?.wikiSpaceId;
   const inputLayoutProps = controlWidth
     ? {
         w: controlWidth,
@@ -261,6 +277,50 @@ const ApiDatasetForm = ({
       )}
       {type === DatasetTypeEnum.feishu && (
         <>
+          <Flex mt={rowTopMargin} alignItems={'center'} {...rowLayoutProps}>
+            <FormLabel required flex={['', '0 0 110px']} fontSize={'sm'}>
+              {t('dataset:feishu_source_type')}
+            </FormLabel>
+            {/* 云盘与知识库的节点标识不同：创建后切换会让同步删除已导入的集合，编辑时禁止修改 */}
+            <RadioGroup
+              value={feishuServer?.sourceType ?? 'drive'}
+              isDisabled={!!datasetId}
+              onChange={(value: 'drive' | 'wiki') => {
+                // 只保留与当前数据源匹配的根字段
+                setValue(
+                  'apiDatasetServer.feishuServer.folderToken',
+                  value === 'drive' ? feishuServer?.folderToken : undefined,
+                  { shouldDirty: true }
+                );
+                setValue(
+                  'apiDatasetServer.feishuServer.wikiSpaceId',
+                  value === 'wiki' ? feishuServer?.wikiSpaceId : undefined,
+                  { shouldDirty: true }
+                );
+                setValue('apiDatasetServer.feishuServer.sourceType', value, { shouldDirty: true });
+              }}
+            >
+              <HStack spacing={4}>
+                <Radio value="drive" colorScheme="primary">
+                  {t('dataset:feishu_source_drive')}
+                </Radio>
+                <Radio value="wiki" colorScheme="primary">
+                  {t('dataset:feishu_source_wiki')}
+                </Radio>
+              </HStack>
+            </RadioGroup>
+          </Flex>
+          {datasetId && (
+            <Box
+              mt={1}
+              color={'myGray.500'}
+              fontSize={'sm'}
+              pl={controlWidth ? 0 : '110px'}
+              textAlign={controlWidth ? 'right' : 'left'}
+            >
+              {t('dataset:feishu_source_type_locked')}
+            </Box>
+          )}
           <Flex mt={rowTopMargin} {...rowLayoutProps}>
             <FormLabel required flex={['', '0 0 110px']} fontSize={'sm'}>
               App ID
@@ -285,18 +345,71 @@ const ApiDatasetForm = ({
               {...register('apiDatasetServer.feishuServer.appSecret', { required: true })}
             />
           </Flex>
-          <Flex mt={rowTopMargin} {...rowLayoutProps}>
-            <FormLabel required flex={['', '0 0 110px']} fontSize={'sm'}>
-              Folder Token
-            </FormLabel>
-            <Input
-              {...inputLayoutProps}
-              bg={'myWhite.600'}
-              placeholder={'Folder Token'}
-              maxLength={200}
-              {...register('apiDatasetServer.feishuServer.folderToken', { required: true })}
-            />
-          </Flex>
+          {(feishuServer?.sourceType ?? 'drive') === 'wiki' ? (
+            <>
+              <Flex mt={rowTopMargin} {...rowLayoutProps}>
+                <FormLabel flex={['', '0 0 110px']} fontSize={'sm'}>
+                  {t('dataset:feishu_wiki_space_id')}
+                </FormLabel>
+                <Input
+                  {...inputLayoutProps}
+                  bg={'myWhite.600'}
+                  isInvalid={!!wikiSpaceIdError}
+                  placeholder={t('dataset:feishu_wiki_space_id')}
+                  maxLength={200}
+                  {...register('apiDatasetServer.feishuServer.wikiSpaceId', {
+                    validate: (value: string) => {
+                      const trimmed = (value ?? '').trim();
+                      return (
+                        !trimmed ||
+                        /^\d+$/.test(trimmed) ||
+                        t('dataset:feishu_wiki_space_id_invalid')
+                      );
+                    }
+                  })}
+                />
+              </Flex>
+              {wikiSpaceIdError?.message && (
+                <Box
+                  mt={1}
+                  color={'red.600'}
+                  fontSize={'sm'}
+                  pl={controlWidth ? 0 : '110px'}
+                  textAlign={controlWidth ? 'right' : 'left'}
+                >
+                  {wikiSpaceIdError.message}
+                </Box>
+              )}
+            </>
+          ) : (
+            <Flex mt={rowTopMargin} {...rowLayoutProps}>
+              <FormLabel required flex={['', '0 0 110px']} fontSize={'sm'}>
+                Folder Token
+              </FormLabel>
+              <Input
+                {...inputLayoutProps}
+                bg={'myWhite.600'}
+                placeholder={'Folder Token'}
+                maxLength={200}
+                {...register('apiDatasetServer.feishuServer.folderToken', { required: true })}
+              />
+            </Flex>
+          )}
+          <Box
+            mt={1}
+            color={'myGray.500'}
+            fontSize={'sm'}
+            pl={controlWidth ? 0 : '110px'}
+            textAlign={controlWidth ? 'right' : 'left'}
+          >
+            {(feishuServer?.sourceType ?? 'drive') === 'wiki' && (
+              <>
+                {t('dataset:feishu_wiki_space_id_tip')}
+                <br />
+              </>
+            )}
+            {t('dataset:feishu_supported_types_tip')}
+          </Box>
           {/* {renderBaseUrlSelector()}
           {renderDirectoryModal()} */}
         </>

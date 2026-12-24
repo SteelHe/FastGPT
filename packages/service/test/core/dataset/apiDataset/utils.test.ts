@@ -5,6 +5,7 @@ import {
   createApiFileSourceResolver,
   planLegacyApiFileFolders,
   getApiFileSyncRootIds,
+  resolveApiDatasetProvider,
   resolveApiFileRecordParent,
   type ApiFileLocalCollection
 } from '@fastgpt/service/core/dataset/apiDataset/utils';
@@ -26,6 +27,33 @@ const collection = (overrides: Partial<ApiFileLocalCollection> = {}): ApiFileLoc
   type: DatasetCollectionTypeEnum.apiFile,
   parentId: null,
   ...overrides
+});
+
+describe('resolveApiDatasetProvider', () => {
+  it.each([
+    ['存量配置缺省 sourceType', { appId: 'app', folderToken: 'folder' }, 'folder'],
+    [
+      '云盘带残留 wikiSpaceId',
+      { appId: 'app', folderToken: 'folder', wikiSpaceId: 'space' },
+      'folder'
+    ],
+    // 知识库的根由适配器解析 space_id，不能把 space_id 当成 parentId 传给列表接口
+    [
+      '知识库指定空间',
+      { appId: 'app', sourceType: 'wiki', wikiSpaceId: 'space' } as const,
+      undefined
+    ],
+    [
+      '知识库带残留 folderToken',
+      { appId: 'app', sourceType: 'wiki', folderToken: 'folder' } as const,
+      undefined
+    ]
+  ])('飞书 %s 的根路径为 %s', (_, feishuServer, basePath) => {
+    expect(resolveApiDatasetProvider({ feishuServer })).toMatchObject({
+      type: 'feishu',
+      basePath
+    });
+  });
 });
 
 describe('resolveApiFileRecordParent', () => {

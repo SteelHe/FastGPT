@@ -1,5 +1,13 @@
 # Service Integration Tests
 
+- `apiDataset/`: Feishu dataset adapter against a real Lark/Feishu tenant. Run with
+  `pnpm test packages/service/test/integrations/apiDataset/feishu.integration.test.ts` or include it with
+  `FASTGPT_TEST_MODE=integration pnpm test`. Set `FASTGPT_TEST_FEISHU_APP_ID`, `FASTGPT_TEST_FEISHU_APP_SECRET`
+  and `FASTGPT_TEST_FEISHU_WIKI_SPACE_ID` (a wiki space the app is a member of). The suite is skipped when
+  they are missing. Set `FASTGPT_TEST_FEISHU_DRIVE_FOLDER_TOKEN` to also run the Drive cases; without it
+  those cases are skipped. The suite creates temporary documents and spreadsheets, then deletes them in
+  `afterAll`; a failed cleanup is logged and does not fail the run. Set the variables in your shell, never
+  in the repository. Wiki node deletion is asynchronous on the Feishu side and completes shortly after the run.
 - `vectorDB/`: real vector database integration tests and local compose files
 - `thirdProvider/`: sangfor 智能分块服务调用集成测试。设置
   `SANGFOR_CHUNK_INTEGRATION_URLS`（逗号分隔，可同时填旧 JSON 端点与 `/stream` NDJSON 端点）后运行

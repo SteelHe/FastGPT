@@ -118,6 +118,14 @@
   "feishu_dataset": "Lark veri kümesi",
   "feishu_dataset_config": "Lark veri kümesini yapılandır",
   "feishu_dataset_desc": "Lark belge izinlerini yapılandırarak Lark belgeleriyle veri kümesi oluşturabilirsin. Belgeler ikinci kez depolanmaz",
+  "feishu_source_type": "Veri kaynağı",
+  "feishu_source_drive": "Drive klasörü",
+  "feishu_source_wiki": "Wiki",
+  "feishu_source_type_locked": "Veri kaynağı türü veri kümesi oluşturulduktan sonra değiştirilemez",
+  "feishu_wiki_space_id": "Wiki Space ID",
+  "feishu_wiki_space_id_tip": "İsteğe bağlı. Sayısal wiki alan kimliğini girin (wiki alanı URL'sinde /wiki/space/ sonrasındaki sayı); belge URL'sinde /wiki/ sonrasındaki token bir alan kimliği değildir. Boş bırakılırsa uygulamanın erişebildiği tek wiki alanı kullanılır; uygulama birden fazla alana erişebiliyorsa zorunludur.",
+  "feishu_auto_resolved_space": "Otomatik algılandı",
+  "feishu_supported_types_tip": "Lark belgelerini ve elektronik tabloları içe aktarmayı destekler; Bitable ve slaytlar henüz desteklenmiyor. Wiki'yi kullanmadan önce uygulamayı wiki alanına üye olarak ekleyin.",
   "dingtalk_dataset": "DingTalk veri kümesi",
   "dingtalk_dataset_config": "DingTalk veri kümesini yapılandır",
   "dingtalk_dataset_desc": "DingTalk veri kümesi izinlerini yapılandırarak DingTalk çevrimiçi belgeleriyle veri kümesi oluşturabilirsin. Belgeler ikinci kez depolanmaz",
@@ -337,5 +345,6 @@
   "sync_new_children": "Dizin eşitleme",
   "sync_new_children_tip": "Açıldığında elle veya zamanlanmış eşitlemede bu dizindeki yeni dosya ve alt dizinler otomatik çekilir. Kapatıldığında bu dizindeki yeni içerikler artık çekilmez, içe aktarılan dosyalar normal şekilde güncellenmeye devam eder",
   "sync_children_enabled_next_sync_tip": "Dizin eşitleme açıldı, bir sonraki elle veya zamanlanmış eşitlemede bu dizindeki yeni içerikler çekilecek",
-  "sync_children_paused_tip": "Dizin eşitleme kapatıldı, içe aktarılan dosyalar normal şekilde güncellenmeye devam eder"
+  "sync_children_paused_tip": "Dizin eşitleme kapatıldı, içe aktarılan dosyalar normal şekilde güncellenmeye devam eder",
+  "feishu_wiki_space_id_invalid": "Wiki alan kimliği sayısal olmalıdır; belge URL’sindeki token bir alan kimliği değildir"
 }

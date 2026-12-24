@@ -119,6 +119,14 @@
   "feishu_dataset": "飞书知识库",
   "feishu_dataset_config": "配置飞书知识库",
   "feishu_dataset_desc": "可通过配置飞书文档权限，使用飞书文档构建知识库，文档不会进行二次存储",
+  "feishu_source_type": "数据源",
+  "feishu_source_drive": "云盘文件夹",
+  "feishu_source_wiki": "知识库",
+  "feishu_source_type_locked": "数据源类型在知识库创建后不可修改",
+  "feishu_wiki_space_id": "Wiki Space ID",
+  "feishu_wiki_space_id_tip": "选填。请填写数字形式的知识空间 ID（在知识库空间页面地址 /wiki/space/ 之后）；文档链接 /wiki/ 后面的 token 不是空间 ID。留空时自动使用应用可访问的唯一知识空间，应用加入了多个知识空间时必须填写。",
+  "feishu_auto_resolved_space": "自动识别",
+  "feishu_supported_types_tip": "支持导入飞书文档和电子表格，多维表格、幻灯片暂不支持。使用知识库前，请先将应用添加为知识空间成员。",
   "dingtalk_dataset": "钉钉知识库",
   "dingtalk_dataset_config": "配置钉钉知识库",
   "dingtalk_dataset_desc": "可通过配置钉钉知识库权限，使用钉钉在线文档构建知识库，文档不会进行二次存储",
@@ -338,5 +346,6 @@
   "sync_new_children": "目录同步",
   "sync_new_children_tip": "开启后，手动或定时同步时将自动拉取该目录下的新增文件与子目录；关闭后不再拉取该目录新增内容，已导入的文件仍会正常更新",
   "sync_children_enabled_next_sync_tip": "已开启目录同步，将在下次手动或定时同步时拉取该目录的新增内容",
-  "sync_children_paused_tip": "已关闭目录同步，已导入的文件仍会正常更新"
+  "sync_children_paused_tip": "已关闭目录同步，已导入的文件仍会正常更新",
+  "feishu_wiki_space_id_invalid": "知识空间 ID 应为纯数字；文档链接里的 token 不是空间 ID"
 }

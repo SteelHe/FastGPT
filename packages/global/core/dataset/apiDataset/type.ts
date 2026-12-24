@@ -46,13 +46,37 @@ export const APIFileServerSchema = z
   .meta({ description: 'API 服务器配置' });
 export type APIFileServerType = z.infer<typeof APIFileServerSchema>;
 export type APIFileServer = APIFileServerType;
-export const FeishuServerSchema = z
+export const FeishuSourceTypeSchema = strictEnum(['drive', 'wiki'] as const, {
+  reason: '飞书数据源类型决定列表接口与根标识语义，非法值须拒绝'
+});
+
+const FeishuServerBaseSchema = z
   .object({
     appId: z.string(),
     appSecret: z.string().optional(),
-    folderToken: z.string()
+    /** 缺省按 drive 解释；不在 schema 内补默认值，避免局部更新解析时把默认值写回覆盖已有配置 */
+    sourceType: FeishuSourceTypeSchema.optional().meta({
+      description: '飞书数据源类型：drive 云盘文件夹，wiki 知识库空间，缺省按 drive 解释',
+      example: 'drive'
+    }),
+    /** 云盘文件夹 token；sourceType 为 drive（或缺省）时必填 */
+    folderToken: z.string().optional().meta({
+      description: '云盘文件夹 token；sourceType 为 drive 或缺省时必填'
+    }),
+    /** 知识空间 ID；sourceType 为 wiki 时选填，留空自动解析应用唯一可访问空间 */
+    wikiSpaceId: z.string().optional().meta({
+      description: '飞书知识空间 ID；sourceType 为 wiki 时选填，留空自动解析应用唯一可访问空间'
+    })
   })
   .meta({ description: '飞书服务器配置' });
+
+/** 完整配置的条件必填校验；局部 patch 使用不带 superRefine 的 FeishuServerBaseSchema，合并后再走本 schema。 */
+export const FeishuServerSchema = FeishuServerBaseSchema.superRefine((value, ctx) => {
+  if (value.sourceType === 'wiki') return;
+  if (!value.folderToken) {
+    ctx.addIssue({ code: 'custom', path: ['folderToken'], message: 'folderToken is required' });
+  }
+}).meta({ description: '飞书服务器配置' });
 export type FeishuServerType = z.infer<typeof FeishuServerSchema>;
 export type FeishuServer = FeishuServerType;
 export const YuqueServerSchema = z
@@ -119,7 +143,8 @@ export type ApiDatasetPermissionItemType = z.infer<typeof ApiDatasetPermissionIt
  */
 export const ApiDatasetServerPatchSchema = z.object({
   apiServer: APIFileServerSchema.optional(),
-  feishuServer: FeishuServerSchema.optional(),
+  // 局部 patch 允许只提交变更字段，条件必填由合并后的 ApiDatasetServerSchema 校验
+  feishuServer: FeishuServerBaseSchema.optional(),
   yuqueServer: YuqueServerSchema.optional(),
   dingtalkServer: DingtalkServerSchema.optional(),
 
@@ -133,6 +158,18 @@ export const ApiDatasetServerPatchSchema = z.object({
 });
 
 export const ApiDatasetServerSchema = ApiDatasetServerPatchSchema.superRefine((value, ctx) => {
+  if (value.feishuServer) {
+    const parsed = FeishuServerSchema.safeParse(value.feishuServer);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['feishuServer', ...issue.path],
+          message: issue.message
+        });
+      }
+    }
+  }
   // 其他 provider 的文件权限协议未实现，开启同步会让快照永远无法写入
   if (value.permissionSync === true && !value.apiServer) {
     ctx.addIssue({

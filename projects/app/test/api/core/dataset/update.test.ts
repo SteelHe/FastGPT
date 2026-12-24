@@ -1307,6 +1307,156 @@ describe('dataset permission sync switch', () => {
     expect(enqueueDatasetPermissionSync).not.toHaveBeenCalled();
   });
 
+  describe('feishu dataset source type', () => {
+    const driveConfig = {
+      feishuServer: { appId: 'app', appSecret: 'secret', folderToken: 'folder' }
+    };
+    const saveApiDatasetServer = (
+      auth: Awaited<ReturnType<typeof getFakeUsers>>['owner'],
+      id: string,
+      apiDatasetServer: UpdateDatasetBody['apiDatasetServer']
+    ) =>
+      Call<UpdateDatasetBody, Record<string, never>, string>(updateHandler, {
+        auth,
+        body: { id, apiDatasetServer }
+      });
+
+    it('rejects switching an existing feishu dataset to another source type', async () => {
+      const { owner } = await getFakeUsers(1);
+      const dataset = await createDatasetWithOwnerSnapshot({
+        teamId: String(owner.teamId),
+        tmbId: String(owner.tmbId),
+        name: 'feishu-drive',
+        type: DatasetTypeEnum.feishu
+      });
+      expect((await saveApiDatasetServer(owner, String(dataset._id), driveConfig)).code).toBe(200);
+
+      const res = await saveApiDatasetServer(owner, String(dataset._id), {
+        feishuServer: {
+          appId: 'app',
+          appSecret: 'secret',
+          sourceType: 'wiki',
+          wikiSpaceId: 'space'
+        }
+      });
+
+      expect(res.code).not.toBe(200);
+      // 对外错误契约固定为 feishuServer.sourceType
+      expect(JSON.stringify(res)).toContain('apiDatasetServer');
+      expect(JSON.stringify(res)).toContain('feishu sourceType cannot be changed');
+      expect(
+        (await injectRepo(DatasetRepoToken).findById({ id: dataset._id }))?.apiDatasetServer
+          ?.feishuServer
+      ).toMatchObject({ folderToken: 'folder' });
+    });
+
+    it('allows a partial patch on a wiki config without resubmitting sourceType', async () => {
+      const { owner } = await getFakeUsers(1);
+      const dataset = await createDatasetWithOwnerSnapshot({
+        teamId: String(owner.teamId),
+        tmbId: String(owner.tmbId),
+        name: 'feishu-wiki',
+        type: DatasetTypeEnum.feishu
+      });
+      expect(
+        (
+          await saveApiDatasetServer(owner, String(dataset._id), {
+            feishuServer: {
+              appId: 'app',
+              appSecret: 'secret',
+              sourceType: 'wiki',
+              wikiSpaceId: 'space'
+            }
+          })
+        ).code
+      ).toBe(200);
+
+      // 类型判断必须基于合并后的配置：局部 patch 不带 sourceType 不等于切换到云盘
+      const res = await saveApiDatasetServer(owner, String(dataset._id), {
+        feishuServer: { appId: 'app', appSecret: 'new-secret' }
+      });
+
+      expect(res.code).toBe(200);
+      expect(
+        (await injectRepo(DatasetRepoToken).findById({ id: dataset._id }))?.apiDatasetServer
+          ?.feishuServer
+      ).toMatchObject({
+        appId: 'app',
+        appSecret: 'new-secret',
+        sourceType: 'wiki',
+        wikiSpaceId: 'space'
+      });
+    });
+
+    it('allows saving a feishu config whose source type is unchanged', async () => {
+      const { owner } = await getFakeUsers(1);
+      const dataset = await createDatasetWithOwnerSnapshot({
+        teamId: String(owner.teamId),
+        tmbId: String(owner.tmbId),
+        name: 'feishu-drive',
+        type: DatasetTypeEnum.feishu
+      });
+      await saveApiDatasetServer(owner, String(dataset._id), driveConfig);
+
+      // 存量配置没有 sourceType，显式提交 drive 与重新填写文件夹 token 都属于同一类型
+      const res = await saveApiDatasetServer(owner, String(dataset._id), {
+        feishuServer: {
+          appId: 'app',
+          appSecret: 'new-secret',
+          sourceType: 'drive',
+          folderToken: 'another-folder'
+        }
+      });
+
+      expect(res.code).toBe(200);
+      expect(
+        (await injectRepo(DatasetRepoToken).findById({ id: dataset._id }))?.apiDatasetServer
+          ?.feishuServer
+      ).toMatchObject({ sourceType: 'drive', folderToken: 'another-folder' });
+    });
+
+    it('accepts a wiki config on a dataset that has no feishu config yet', async () => {
+      const { owner } = await getFakeUsers(1);
+      const dataset = await createDatasetWithOwnerSnapshot({
+        teamId: String(owner.teamId),
+        tmbId: String(owner.tmbId),
+        name: 'feishu-wiki',
+        type: DatasetTypeEnum.feishu
+      });
+
+      const res = await saveApiDatasetServer(owner, String(dataset._id), {
+        feishuServer: { appId: 'app', appSecret: 'secret', sourceType: 'wiki' }
+      });
+
+      expect(res.code).toBe(200);
+      expect(
+        (await injectRepo(DatasetRepoToken).findById({ id: dataset._id }))?.apiDatasetServer
+          ?.feishuServer
+      ).toMatchObject({ sourceType: 'wiki' });
+    });
+
+    it('rejects clearing folderToken from a drive config through a partial patch', async () => {
+      const { owner } = await getFakeUsers(1);
+      const dataset = await createDatasetWithOwnerSnapshot({
+        teamId: String(owner.teamId),
+        tmbId: String(owner.tmbId),
+        name: 'feishu-drive',
+        type: DatasetTypeEnum.feishu
+      });
+      await saveApiDatasetServer(owner, String(dataset._id), driveConfig);
+
+      const res = await saveApiDatasetServer(owner, String(dataset._id), {
+        feishuServer: { appId: 'app', sourceType: 'drive', folderToken: '' }
+      });
+
+      expect(res.code).not.toBe(200);
+      expect(
+        (await injectRepo(DatasetRepoToken).findById({ id: dataset._id }))?.apiDatasetServer
+          ?.feishuServer?.folderToken
+      ).toBe('folder');
+    });
+  });
+
   it('accepts an empty apiDatasetServer patch on a dataset without API config', async () => {
     const { owner } = await getFakeUsers(1);
     const dataset = await createDatasetWithOwnerSnapshot({

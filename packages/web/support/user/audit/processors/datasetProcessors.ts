@@ -94,6 +94,12 @@ export const datasetConfigAuditFieldMap: Readonly<
     'feishuServer.folderToken': {
       label: i18nT('account_team:dataset_config_field_apiDatasetServer_feishuServer_folderToken')
     },
+    'feishuServer.sourceType': {
+      label: i18nT('account_team:dataset_config_field_apiDatasetServer_feishuServer_sourceType')
+    },
+    'feishuServer.wikiSpaceId': {
+      label: i18nT('account_team:dataset_config_field_apiDatasetServer_feishuServer_wikiSpaceId')
+    },
     yuqueServer: {
       label: i18nT('account_team:dataset_config_field_apiDatasetServer_yuqueServer')
     },

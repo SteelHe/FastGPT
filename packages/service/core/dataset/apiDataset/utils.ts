@@ -68,7 +68,9 @@ export const resolveApiDatasetProvider = (
   if (feishuServer) {
     return {
       type: 'feishu',
-      basePath: feishuServer.folderToken || undefined,
+      // 知识库类型的根由适配器内部解析 space_id，不能把 space_id 当成 parentId 传给列表接口
+      basePath:
+        feishuServer.sourceType === 'wiki' ? undefined : feishuServer.folderToken || undefined,
       server: feishuServer
     };
   }

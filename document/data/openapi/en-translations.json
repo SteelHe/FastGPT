@@ -2817,6 +2817,10 @@
       "zh": "数据列表，最多 200 条",
       "en": "List of data items (up to 200 per request)"
     },
+    "6fbef963f9e600ef42a3e80ec0916e37a33a6c5472bd04ff87d3a73fcd55823d": {
+      "zh": "云盘文件夹 token；sourceType 为 drive 或缺省时必填",
+      "en": "Cloud drive folder token; required when sourceType is drive or omitted"
+    },
     "6fd29579ab66d263eefe74db0720937e2b50c57d4a7a5d31bea70fe1b076d854": {
       "zh": "历史版本",
       "en": "Legacy snapshot flag"
@@ -4273,6 +4277,10 @@
       "zh": "请求体",
       "en": "Request body"
     },
+    "c3b7e1aa620edab0e7a04adc15d1f5db4f1ef26d39fb42e7292d59f2c83152af": {
+      "zh": "飞书数据源类型：drive 云盘文件夹，wiki 知识库空间，缺省按 drive 解释",
+      "en": "Lark data source type: drive (cloud drive folder) or wiki (wiki space); defaults to drive"
+    },
     "c3cfe3169201d6f06a299245ff5567203d80a6aea9b2ac2cedd6c01963263d1b": {
       "zh": "错误展示文案，已知词条按请求语言翻译；业务判断应使用 code 或 statusText。缺省语言为英文，翻译不可用时保留原文或词条 key。",
       "en": "Localized display error message; use `code` or `statusText` for programmatic handling. Defaults to English when no translation is available."
@@ -5180,6 +5188,10 @@
     "f60709570c24badbd657388985deb7e59aae05452bbc20aef411db4c973d0795": {
       "zh": "该输入是否为商业版能力",
       "en": "Whether this input requires a commercial edition"
+    },
+    "f6112bb4ca46f3a000bfae763280bd71f295505023c8eb843707fbfcc3eeca55": {
+      "zh": "飞书知识空间 ID；sourceType 为 wiki 时选填，留空自动解析应用唯一可访问空间",
+      "en": "Lark wiki space ID; optional when sourceType is wiki. If omitted, the only wiki space accessible to the app is used"
     },
     "f61fd20dbc4a5a7a24e9edbfc6f1a2e090974c4c819750fbe6cdcae6f3142a52": {
       "zh": "是否拥有读权限",

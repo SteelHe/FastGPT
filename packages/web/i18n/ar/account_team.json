@@ -130,6 +130,8 @@
   "dataset_config_field_apiDatasetServer_feishuServer_appId": "معرّف تطبيق Lark",
   "dataset_config_field_apiDatasetServer_feishuServer_appSecret": "السر الخاص بتطبيق Lark",
   "dataset_config_field_apiDatasetServer_feishuServer_folderToken": "رمز مجلد Lark",
+  "dataset_config_field_apiDatasetServer_feishuServer_sourceType": "نوع مصدر بيانات Lark",
+  "dataset_config_field_apiDatasetServer_feishuServer_wikiSpaceId": "معرّف مساحة Lark Wiki",
   "dataset_config_field_apiDatasetServer_yuqueServer": "إعدادات Yuque",
   "dataset_config_field_apiDatasetServer_yuqueServer_userId": "معرّف مستخدم Yuque",
   "dataset_config_field_apiDatasetServer_yuqueServer_token": "رمز Yuque",

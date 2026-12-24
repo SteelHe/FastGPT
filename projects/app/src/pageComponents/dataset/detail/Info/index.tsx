@@ -530,7 +530,12 @@ const Info = ({ datasetId }: { datasetId: string }) => {
                 />
               </Flex>
               <Box fontSize={'mini'}>
-                {datasetDetail.apiDatasetServer?.feishuServer?.folderToken}
+                {datasetDetail.apiDatasetServer?.feishuServer?.sourceType === 'wiki'
+                  ? `${t('dataset:feishu_source_wiki')}: ${
+                      datasetDetail.apiDatasetServer.feishuServer.wikiSpaceId ||
+                      t('dataset:feishu_auto_resolved_space')
+                    }`
+                  : `${t('dataset:feishu_source_drive')}: ${datasetDetail.apiDatasetServer?.feishuServer?.folderToken}`}
               </Box>
             </Box>
           </>

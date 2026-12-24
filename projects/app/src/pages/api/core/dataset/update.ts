@@ -233,6 +233,26 @@ async function handler(req: ApiRequestProps<UpdateDatasetBody>) {
     // 请求体只是局部 patch：permissionSync 依赖 apiServer 的组合约束必须在合并后判断，
     // 且以锁后值为准。仅校验实际产生写入的配置：空对象 / null 不落库，不应被必填 schema 拒绝。
     if (hasApiDatasetServerUpdate) {
+      // 飞书数据源类型创建后不可变更：云盘与知识库的节点标识不同，切换后同步会把已导入的集合
+      // 全部当作远端缺失删除。只比较合并后的有效类型，存量配置缺省按 drive 解释。
+      const previousFeishu = lockedDataset.apiDatasetServer?.feishuServer;
+      const nextFeishu = lockedApiDatasetServer?.feishuServer;
+      if (
+        previousFeishu &&
+        nextFeishu &&
+        (previousFeishu.sourceType ?? 'drive') !== (nextFeishu.sourceType ?? 'drive')
+      ) {
+        throw new ApiRequestInputParseError(
+          new ZodError([
+            {
+              code: 'custom',
+              path: ['apiDatasetServer', 'feishuServer', 'sourceType'],
+              message: 'feishu sourceType cannot be changed after the dataset is created'
+            }
+          ]),
+          { inputSource: 'body' }
+        );
+      }
       const parsed = ApiDatasetServerSchema.safeParse(lockedApiDatasetServer);
       if (!parsed.success) {
         throw new ApiRequestInputParseError(parsed.error, { inputSource: 'body' });

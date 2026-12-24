@@ -119,6 +119,14 @@
   "feishu_dataset": "Lark 데이터셋",
   "feishu_dataset_config": "Lark 데이터셋 설정",
   "feishu_dataset_desc": "권한 설정을 통해 Lark 문서로 데이터셋을 구축하며, 문서는 별도로 저장되지 않습니다",
+  "feishu_source_type": "데이터 소스",
+  "feishu_source_drive": "드라이브 폴더",
+  "feishu_source_wiki": "위키",
+  "feishu_source_type_locked": "데이터셋 생성 후에는 데이터 소스 유형을 변경할 수 없습니다",
+  "feishu_wiki_space_id": "Wiki Space ID",
+  "feishu_wiki_space_id_tip": "선택 사항입니다. 숫자 형식의 위키 공간 ID(위키 공간 URL에서 /wiki/space/ 뒤의 숫자)를 입력하세요. 문서 URL에서 /wiki/ 뒤의 토큰은 공간 ID가 아닙니다. 비워 두면 앱이 접근할 수 있는 유일한 위키 공간을 사용하며, 앱이 여러 공간에 접근할 수 있는 경우 반드시 입력해야 합니다.",
+  "feishu_auto_resolved_space": "자동 감지",
+  "feishu_supported_types_tip": "Lark 문서와 스프레드시트 가져오기를 지원하며 비테이블과 슬라이드는 아직 지원되지 않습니다. 위키를 사용하기 전에 앱을 위키 공간 멤버로 추가하세요.",
   "dingtalk_dataset": "DingTalk 데이터셋",
   "dingtalk_dataset_config": "DingTalk 데이터셋 설정",
   "dingtalk_dataset_desc": "권한 설정을 통해 DingTalk 온라인 문서를 이용한 데이터셋을 이중 저장 없이 구축할 수 있습니다",
@@ -338,5 +346,6 @@
   "sync_new_children": "폴더 동기화",
   "sync_new_children_tip": "활성화하면 수동 및 예약 동기화 시 이 폴더의 새 파일과 하위 폴더를 자동으로 가져옵니다. 비활성화하면 이 폴더의 새 항목은 더 이상 가져오지 않으며, 기존 파일은 계속 정상적으로 업데이트됩니다",
   "sync_children_enabled_next_sync_tip": "폴더 동기화가 활성화되었습니다. 다음 수동 또는 예약 동기화 시 이 폴더의 새 항목을 가져옵니다.",
-  "sync_children_paused_tip": "폴더 동기화가 비활성화되었으며, 기존 파일은 계속 업데이트됩니다"
+  "sync_children_paused_tip": "폴더 동기화가 비활성화되었으며, 기존 파일은 계속 업데이트됩니다",
+  "feishu_wiki_space_id_invalid": "위키 공간 ID는 숫자여야 합니다. 문서 URL의 토큰은 공간 ID가 아닙니다."
 }

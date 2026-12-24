@@ -104,9 +104,30 @@ describe('filterApiDatasetServerPublicData', () => {
       feishuServer: {
         appId: 'app-123',
         appSecret: '',
-        folderToken: 'folder-token-456'
+        sourceType: undefined,
+        folderToken: 'folder-token-456',
+        wikiSpaceId: undefined
       },
       dingtalkServer: undefined
+    });
+  });
+
+  it('should output sourceType and wikiSpaceId for wiki feishuServer', () => {
+    const result = filterApiDatasetServerPublicData({
+      feishuServer: {
+        appId: 'app-wiki',
+        appSecret: 'secret-wiki-key',
+        sourceType: 'wiki',
+        wikiSpaceId: 'space-789'
+      }
+    });
+
+    expect(result?.feishuServer).toEqual({
+      appId: 'app-wiki',
+      appSecret: '',
+      sourceType: 'wiki',
+      folderToken: undefined,
+      wikiSpaceId: 'space-789'
     });
   });
 
@@ -143,7 +164,9 @@ describe('filterApiDatasetServerPublicData', () => {
       feishuServer: {
         appId: 'app-id',
         appSecret: '',
-        folderToken: 'folder-token'
+        sourceType: undefined,
+        folderToken: 'folder-token',
+        wikiSpaceId: undefined
       },
       dingtalkServer: undefined
     });

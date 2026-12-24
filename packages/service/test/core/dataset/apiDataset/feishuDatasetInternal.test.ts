@@ -175,7 +175,8 @@ describe('useFeishuDatasetRequest 访问内网飞书服务', () => {
         } else {
           expect(await request.listFiles({})).toHaveLength(1);
         }
-        expect(requestedPaths).toEqual([
+        // 限流用例会对列表接口退避重试，这里只核对请求过哪些路径
+        expect([...new Set(requestedPaths)]).toEqual([
           '/open-apis/auth/v3/tenant_access_token/internal',
           ...(tokenStatus === 200 && tokenBody.code === 0 ? ['/open-apis/drive/v1/files'] : [])
         ]);
@@ -184,6 +185,8 @@ describe('useFeishuDatasetRequest 访问内网飞书服务', () => {
           server.close((err) => (err ? reject(err) : resolve()))
         );
       }
-    }
+    },
+    // 限流用例会按默认退避间隔真实等待两次重试
+    20000
   );
 });
